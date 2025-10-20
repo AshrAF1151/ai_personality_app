@@ -3,12 +3,13 @@ import { useNavigate, useParams } from 'react-router-dom'
 import AvatarCircle from '../components/AvatarCircle.jsx'
 import MicButton from '../components/MicButton.jsx'
 import useRecorder from '../hooks/useRecorder.js'
+import RecordingBar from '../components/RecordingBar.jsx'
 import { personalities } from '../data/personalities.js'
 
 function Conversation() {
   const { id } = useParams()
   const navigate = useNavigate()
-  const { isRecording, toggleRecording } = useRecorder()
+  const { isRecording, elapsedMs, stop, cancel, toggleRecording, levels } = useRecorder()
 
   const person = useMemo(() => personalities.find(p => p.id === id), [id])
 
@@ -52,7 +53,13 @@ function Conversation() {
       </div>
 
       <div className="fixed bottom-6 left-0 right-0 flex justify-center">
-        <MicButton isRecording={isRecording} onToggle={toggleRecording} />
+        {isRecording ? (
+        <RecordingBar elapsedMs={elapsedMs} levels={levels} onCancel={cancel} onSend={stop} />
+      ) : (
+        <div className="fixed bottom-6 left-0 right-0 flex justify-center">
+          <MicButton isRecording={isRecording} onToggle={toggleRecording} />
+        </div>
+      )}
       </div>
     </div>
   )
