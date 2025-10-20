@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+/* Avatar ring states */
+.avatar-ring {
+  transition: box-shadow 300ms ease;
+}
+.avatar-ring.ring-visible {
+  box-shadow:
+    0 0 0 3px rgba(99, 102, 241, 0.5),
+    inset 0 0 40px rgba(139, 92, 246, 0.25),
+    0 10px 30px rgba(0, 0, 0, 0.45);
+}
+.avatar-ring.ring-muted {
+  box-shadow:
+    0 0 0 2px rgba(38, 38, 38, 1),
+    inset 0 0 20px rgba(0, 0, 0, 0.35);
+}
+
+/* Mic recording pulse overlay */
+@keyframes micPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.25);
+  }
+  70% {
+    box-shadow: 0 0 0 16px rgba(239, 68, 68, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+.mic-pulse {
+  animation: micPulse 1.5s ease-out infinite;
+}
